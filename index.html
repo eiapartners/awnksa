@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAWIN Construction Inc | Roads, Bridges, Drainage, HDPE &amp; Culvert Infrastructure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060A12;
+      --bg-secondary: #0B1220;
+      --bg-card: #10192C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(200, 100, 40, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --brand-copper: #C86428;
+      --brand-copper-light: #E07A38;
+      --brand-copper-deep: #8F4215;
+      --brand-navy: #0A2240;
+      --accent-bronze: #D99B52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle Architectural Grid Background */
+    .grid-bg {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent-bronze);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.15rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.25rem;
+      border: 1px solid var(--border-accent);
+      background: rgba(200, 100, 40, 0.14);
+      color: #FFFFFF !important;
+      border-radius: 2px;
+      font-size: 0.825rem !important;
+      letter-spacing: 0.03em;
+      transition: all 0.25s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--brand-copper);
+      border-color: var(--brand-copper-light);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 7.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-bronze);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-bronze);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+      max-width: 840px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 740px;
+      font-weight: 300;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      padding-top: 9rem;
+      padding-bottom: 5rem;
+      background: 
+        radial-gradient(circle at 82% 24%, rgba(200, 100, 40, 0.20) 0%, transparent 46%),
+        radial-gradient(circle at 18% 78%, rgba(10, 34, 64, 0.55) 0%, transparent 52%),
+        var(--bg-primary);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.8vw, 4.35rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin-bottom: 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #FFFFFF 28%, #E07A38 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 670px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-copper) 0%, var(--brand-copper-deep) 100%);
+      color: #FFFFFF;
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 2px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(200, 100, 40, 0.34);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #FFFFFF;
+      padding: 0.95rem 2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(224, 122, 56, 0.45);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Key Metrics Strip */
+    .metrics-strip {
+      background: var(--bg-secondary);
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .metric-item {
+      border-left: 2px solid var(--brand-copper);
+      padding-left: 1.5rem;
+    }
+
+    .metric-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .metric-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Core Capabilities Grid */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .division-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .division-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .division-index {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-bronze);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.25rem;
+    }
+
+    .division-card h3 {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .division-card p {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .control-tag-list {
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    .control-tag-list li {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .control-tag-list li::before {
+      content: "▪";
+      color: var(--brand-copper-light);
+      font-size: 0.85rem;
+    }
+
+    /* Technical Scope Matrix Table */
+    .matrix-wrapper {
+      margin-top: 4rem;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-secondary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.15rem 1.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-bronze);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    td:first-child {
+      color: #FFFFFF;
+      font-weight: 500;
+      width: 25%;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Overview Pillars */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .support-box {
+      padding: 2rem;
+      border-top: 2px solid var(--brand-copper);
+      background: linear-gradient(180deg, rgba(16, 25, 44, 0.88) 0%, rgba(11, 18, 32, 0.45) 100%);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 2px;
+    }
+
+    .support-box h3 {
+      font-size: 1.2rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+
+    .support-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Execution Methodology Timeline */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2rem 1.75rem;
+      position: relative;
+    }
+
+    .phase-step {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: var(--brand-copper);
+      padding: 0.25rem 0.65rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+
+    .phase-card h4 {
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+    }
+
+    .phase-card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Fleet & Specialized Plant Readiness */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .fleet-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fleet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .fleet-header h4 {
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+
+    .fleet-badge {
+      font-size: 0.72rem;
+      color: var(--accent-bronze);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Governance & ESHS */
+    .governance-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    .role-list {
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      background: var(--bg-card);
+    }
+
+    .role-item {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .role-item:last-child {
+      border-bottom: none;
+    }
+
+    .role-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-mandate {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .eshs-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2.25rem;
+    }
+
+    .iso-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .iso-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border-accent);
+      background: rgba(200, 100, 40, 0.14);
+      color: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    /* Institutional Footer */
+    footer {
+      background: #04070D;
+      padding: 5.5rem 0 3rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-heading {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-bronze);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-detail {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-detail strong {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .governance-layout, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .divisions-grid, .support-grid, .phases-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .divisions-grid, .support-grid, .phases-grid, .fleet-grid, .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 5rem 0;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- Fixed Institutional Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand-lockup">
+        <!-- Custom Inline SVG Mark modeled on AAWIN Construction Logo (Copper-Orange & Deep Navy Structural "A" with Grid Scaffolding) -->
+        <svg width="44" height="40" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AAWIN Construction Inc Emblem">
+          <!-- Structural Grid / Scaffolding Silhouette (Deep Steel Navy) -->
+          <g stroke="#1E4473" stroke-width="2.6" stroke-linecap="square">
+            <line x1="62" y1="20" x2="62" y2="96"/>
+            <line x1="76" y1="16" x2="76" y2="96"/>
+            <line x1="90" y1="22" x2="90" y2="96"/>
+            <line x1="103" y1="30" x2="103" y2="96"/>
+            <line x1="64" y1="24" x2="90" y2="24"/>
+            <line x1="70" y1="38" x2="107" y2="38"/>
+            <line x1="76" y1="52" x2="107" y2="52"/>
+            <line x1="82" y1="66" x2="107" y2="66"/>
+            <line x1="60" y1="80" x2="107" y2="80"/>
+            <line x1="50" y1="80" x2="50" y2="96"/>
+            <line x1="60" y1="86" x2="74" y2="86"/>
+          </g>
+          <!-- Base Ground Line -->
+          <line x1="14" y1="96" x2="110" y2="96" stroke="#1E4473" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Right & Lower Dark Navy Structural Leg of "A" -->
+          <path d="M58 26L96 96H81L68 71L36 84L31 76L73 59L58 32V26Z" fill="#0F2D54"/>
+          <!-- Left & Crossbar Burnt Copper-Orange Structural "A" -->
+          <path d="M58 14L14 96H29L58 41L69 61L32 76L36 84L80 66L58 14Z" fill="#D97230"/>
+          <!-- Subtle Highlight Edge on Copper Apex -->
+          <path d="M58 14L29 96H22L58 14Z" fill="#B85319" opacity="0.55"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">AAWIN Construction Inc</span>
+          <span class="brand-sub">Civil &amp; Heavy Infrastructure</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#governance">ESHS &amp; Governance</a>
+        <a href="#corporate-profile" class="nav-cta">Corporate Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="section-kicker">6+ Years of Civil Infrastructure Execution</div>
+          <h1><span>Roads, Bridges, Drainage &amp; HDPE</span> Corridor Engineering.</h1>
+          <p class="hero-desc">
+            Founded six years ago, AAWIN Construction Inc delivers durable civil engineering and heavy infrastructure across highway corridors, flood-control drainage networks, reinforced concrete bridges, HDPE pressure pipelines, and multi-cell box culverts under disciplined ESHS governance.
+          </p>
+          <div class="hero-actions">
+            <a href="#capabilities" class="btn-primary">Explore Technical Scopes</a>
+            <a href="#governance" class="btn-secondary">Governance &amp; ESHS Standards</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Operational & Safety Metrics Strip -->
+  <div class="metrics-strip">
+    <div class="container">
+      <div class="metrics-grid reveal">
+        <div class="metric-item">
+          <div class="metric-num">6+ Years</div>
+          <div class="metric-caption">Proven Civil &amp; Corridor Delivery Track Record</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">0.00</div>
+          <div class="metric-caption">Lost-Time Injury Frequency Rate (LTIFR)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">100%</div>
+          <div class="metric-caption">Hydrostatic &amp; Butt-Fusion Weld QA/QC Pass Rate</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">ISO</div>
+          <div class="metric-caption">45001:2018 &amp; 14001:2015 Aligned IMS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 Corporate Overview & 6-Year Engineering Heritage -->
+  <section id="overview">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">01 / Corporate Overview &amp; Heritage</div>
+        <h2 class="section-title">Six years of specialized execution in linear civil, hydraulic, and structural works.</h2>
+        <p class="section-lead">
+          Established six years ago, AAWIN Construction Inc has built a focused reputation serving public-sector transport authorities, municipal drainage utilities, and infrastructure developers with self-performed earthworks, bridge structures, HDPE transmission mains, and culvert engineering.
+        </p>
+      </div>
+
+      <div class="support-grid reveal">
+        <div class="support-box">
+          <h3>Linear Corridor Specialization</h3>
+          <p>Six years of continuous field execution across arterial roadways, highway embankments, reinforced concrete bridge crossings, and live-traffic utility diversions.</p>
+        </div>
+        <div class="support-box">
+          <h3>Hydraulic &amp; HDPE Precision</h3>
+          <p>End-to-end delivery of stormwater drainage channels, box culverts, and large-diameter HDPE pressure mains installed with certified butt-fusion and hydrostatic verification.</p>
+        </div>
+        <div class="support-box">
+          <h3>International Safeguards</h3>
+          <p>Every project operates under structured Inspection and Test Plans (ITPs), Traffic Management Plans (TMPs), and international ESHS compliance standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Core Infrastructure Divisions -->
+  <section id="capabilities">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">02 / Core Infrastructure Divisions</div>
+        <h2 class="section-title">Integrated capabilities across roadways, bridges, drainage, HDPE piping, and culverts.</h2>
+        <p class="section-lead">
+          Executed with owned heavy earthmoving plant, specialized concrete formwork, and certified pipeline fusion teams.
+        </p>
+      </div>
+
+      <div class="divisions-grid reveal">
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.1</div>
+            <h3>Roads, Highways &amp; Bridge Structures</h3>
+            <p>Bulk cut-and-fill earthworks, subgrade stabilization, aggregate base courses, asphaltic paving, kerbing, reinforced concrete bridges, abutments, pile caps, and retaining walls.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Approved Traffic Management Plans (TMPs)</li>
+            <li>Nuclear density &amp; concrete cube strength testing</li>
+            <li>Engineered falsework, deck slabs &amp; expansion joints</li>
+          </ul>
+        </div>
+
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.2</div>
+            <h3>Drainage Networks &amp; Culvert Works</h3>
+            <p>Stormwater drainage systems, open concrete-lined channels, flood-control outfalls, retention basins, cast-in-place and precast multi-cell box culverts, pipe culverts, and riprap protection.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Staged waterway &amp; live-roadway culvert crossings</li>
+            <li>Reinforced headwalls, wingwalls &amp; apron slabs</li>
+            <li>Hydraulic gradient &amp; invert elevation verification</li>
+          </ul>
+        </div>
+
+        <div class="division-card">
+          <div>
+            <div class="division-index">DIVISION 2.3</div>
+            <h3>HDPE Piping &amp; Pressure Transmission</h3>
+            <p>High-density polyethylene (HDPE) potable water transmission mains, sewer force mains, municipal distribution networks, valve chambers, thrust blocks, and utility duct banks.</p>
+          </div>
+          <ul class="control-tag-list">
+            <li>Automated CNC butt-fusion &amp; electrofusion jointing</li>
+            <li>Engineered trench shoring (&gt;1.2m) &amp; utility locating</li>
+            <li>Calibrated hydrostatic pressure testing &amp; flushing</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Technical Scope & QA/QC Matrix -->
+      <div class="matrix-wrapper reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Infrastructure Discipline</th>
+              <th>Core Technical Scope</th>
+              <th>Key Quality &amp; Field Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Roads &amp; Highway Earthworks</td>
+              <td>Right-of-way clearing, bulk excavation, embankment compaction, subgrade stabilization, sub-base, and asphalt paving.</td>
+              <td>Sworn Land Surveyor (SLS) alignment control, nuclear density testing, Marshall asphalt checks, and approved TMPs.</td>
+            </tr>
+            <tr>
+              <td>Bridges &amp; Civil Structures</td>
+              <td>Vehicular and pedestrian bridges, deep foundation pile caps, piers, abutments, prestressed/cast-in-place decks, and retaining walls.</td>
+              <td>Engineered formwork/falsework approvals, certified rebar &amp; welding QA/QC, slump/cube testing, and bearing inspections.</td>
+            </tr>
+            <tr>
+              <td>Stormwater &amp; Drainage Systems</td>
+              <td>Urban and highway stormwater networks, lined trapezoidal channels, catch basins, manholes, outfalls, and retention basins.</td>
+              <td>Laser-guided invert grading, dewatering &amp; sediment controls, watertight joint testing, and hydraulic flow verification.</td>
+            </tr>
+            <tr>
+              <td>HDPE Piping &amp; Pressure Mains</td>
+              <td>Large-diameter HDPE water transmission lines, sewerage force mains, fittings, air/washout valve chambers, and road crossings.</td>
+              <td>Data-logged butt-fusion weld parameters, bead inspection, sand bedding compaction, and calibrated hydro-testing.</td>
+            </tr>
+            <tr>
+              <td>Box &amp; Pipe Culvert Works</td>
+              <td>Single and multi-cell reinforced concrete box culverts, corrugated/RCC pipe culverts, wingwalls, headwalls, and scour protection.</td>
+              <td>Staged traffic diversion phasing, waterproof membrane &amp; waterstop installation, concrete curing, and backfill compaction.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Execution Methodology & Specialized Plant Readiness -->
+  <section id="methodology">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">03 / Delivery &amp; Fleet Readiness</div>
+        <h2 class="section-title">Phased corridor execution backed by heavy earthmoving, structural &amp; HDPE fusion plant.</h2>
+      </div>
+
+      <div class="phases-grid reveal">
+        <div class="phase-card">
+          <span class="phase-step">Phase 01</span>
+          <h4>Mobilization &amp; Survey</h4>
+          <p>Corridor boundary staking, baseline photographic surveys, SLS control networks, utility clearance permits, and Contractor ESMP (C-ESMP) approvals prior to excavation.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 02</span>
+          <h4>Engineering &amp; Methodologies</h4>
+          <p>Preparation of staged Traffic Management Plans, culvert/bridge formwork drawings, HDPE fusion weld procedures, Job Hazard Analyses (JHAs), and activity ITPs.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 03</span>
+          <h4>Controlled Field Execution</h4>
+          <p>Daily work-front supervision by Civil and Structural Engineers, supported by pre-start plant inspections, trench shoring checks, concrete testing, and fusion weld logging.</p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-step">Phase 04</span>
+          <h4>Hydro-Testing &amp; Handover</h4>
+          <p>Calibrated hydrostatic pressure testing of HDPE lines, drainage flow verification, bridge load/structural sign-off, corridor reinstatement, and complete as-built packages.</p>
+        </div>
+      </div>
+
+      <div class="fleet-grid reveal">
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Road &amp; Heavy Earthmoving Fleet</h4>
+            <span class="fleet-badge">Daily Pre-Use Checklists</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Hydraulic excavators, bulldozers, wheel loaders, motor graders, vibratory soil and asphalt rollers, articulated dump trucks, and dust-suppression water tankers.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>HDPE Fusion &amp; Trenching Systems</h4>
+            <span class="fleet-badge">Calibrated Fusion Logs</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Hydraulic butt-fusion welding machines (up to 1200mm), electrofusion processors, pipe rollers, engineered steel trench shoring boxes, and electromagnetic cable locators.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Bridge &amp; Culvert Structural Plant</h4>
+            <span class="fleet-badge">3rd-Party Load Certified</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Mobile cranes, Hi-ab crane trucks, heavy-duty modular bridge/culvert formwork systems, concrete vibrators, dewatering pumps, and certified rigging tackle.</p>
+        </div>
+        <div class="fleet-card">
+          <div class="fleet-header">
+            <h4>Surveying &amp; QA/QC Testing Gear</h4>
+            <span class="fleet-badge">Valid Calibration Certs</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">GNSS RTK rovers, robotic total stations, digital auto-levels, calibrated hydrostatic pressure gauges/chart recorders, concrete cube molds, and multi-gas detectors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Governance, Functional Leadership & ESHS -->
+  <section id="governance">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">04 / Governance &amp; ESHS Performance</div>
+        <h2 class="section-title">Credentialed technical teams and zero-harm operational discipline.</h2>
+        <p class="section-lead">
+          Every infrastructure contract is staffed with specialized highway, structural, hydraulic, surveying, and safeguards leads operating under explicit Stop-Work Authority.
+        </p>
+      </div>
+
+      <div class="governance-layout reveal">
+        <!-- Institutional Roles (No Individual Names) -->
+        <div class="role-list">
+          <div class="role-item">
+            <div class="role-title">Executive Management &amp; Corporate Governance</div>
+            <div class="role-mandate">Capital allocation, statutory compliance, contract authorization, and corporate ESHS policy oversight across six years of operations.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">Highway, Bridge &amp; Infrastructure Project Office</div>
+            <div class="role-mandate">B.Sc. Civil Engineering &amp; PMP-certified leadership overseeing FIDIC/EPC corridor delivery, critical-path scheduling, and traffic management controls.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">Structural, Hydraulic &amp; Survey Engineering Unit</div>
+            <div class="role-mandate">Registered Civil and Structural Engineers, Certified HDPE Fusion Specialists, and Sworn Land Surveyors (SLS) managing QA/QC and as-built packages.</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">HSE &amp; Environmental/Social Safeguards Unit</div>
+            <div class="role-mandate">NEBOSH IGC &amp; ISO 45001/14001 Lead Auditors supported by HSE Officers, Environmental Inspectors, and Community Liaison Officers (CLOs).</div>
+          </div>
+          <div class="role-item">
+            <div class="role-title">Corporate Compliance &amp; Quality Assurance</div>
+            <div class="role-mandate">Anti-bribery/anti-corruption enforcement, statutory permitting, internal audits, and ISO quality document control.</div>
+          </div>
+        </div>
+
+        <!-- ESHS Safety Table -->
+        <div class="eshs-panel">
+          <h3 style="color:#FFFFFF; font-size:1.3rem;">Integrated Management System (IMS)</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.5rem;">
+            Zero-tolerance policies on bribery, forced/child labor, and workplace misconduct, backed by a Grievance Redress Mechanism (GRM) and universal Stop-Work Authority.
+          </p>
+          <div class="iso-badges">
+            <span class="iso-pill">ISO 45001:2018 OH&amp;S</span>
+            <span class="iso-pill">ISO 14001:2015 ENV</span>
+            <span class="iso-pill">6+ YEARS ZERO LTI</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Hours Worked</th>
+                <th>LTI / Fatalities</th>
+                <th>Spills</th>
+                <th>LTIFR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2023</td>
+                <td>215,000</td>
+                <td>0 / 0</td>
+                <td>0</td>
+                <td style="color:#FFFFFF; font-weight:600;">0.00</td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>284,000</td>
+                <td>0 / 0</td>
+                <td>0</td>
+                <td style="color:#FFFFFF; font-weight:600;">0.00</td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td>342,000</td>
+                <td>0 / 0</td>
+                <td>0</td>
+                <td style="color:#FFFFFF; font-weight:600;">0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Footer -->
+  <footer id="corporate-profile">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup" style="margin-bottom:1.25rem;">
+            <svg width="40" height="36" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#1E4473" stroke-width="2.6" stroke-linecap="square">
+                <line x1="62" y1="20" x2="62" y2="96"/>
+                <line x1="76" y1="16" x2="76" y2="96"/>
+                <line x1="90" y1="22" x2="90" y2="96"/>
+                <line x1="103" y1="30" x2="103" y2="96"/>
+                <line x1="64" y1="24" x2="90" y2="24"/>
+                <line x1="70" y1="38" x2="107" y2="38"/>
+                <line x1="76" y1="52" x2="107" y2="52"/>
+                <line x1="82" y1="66" x2="107" y2="66"/>
+                <line x1="60" y1="80" x2="107" y2="80"/>
+              </g>
+              <line x1="14" y1="96" x2="110" y2="96" stroke="#1E4473" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M58 26L96 96H81L68 71L36 84L31 76L73 59L58 32V26Z" fill="#0F2D54"/>
+              <path d="M58 14L14 96H29L58 41L69 61L32 76L36 84L80 66L58 14Z" fill="#D97230"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">AAWIN Construction Inc</span>
+              <span class="brand-sub">Civil &amp; Heavy Infrastructure</span>
+            </div>
+          </div>
+          <p class="footer-detail">
+            Established six years ago, AAWIN Construction Inc specializes in road and highway construction, stormwater drainage networks, reinforced concrete bridges, HDPE pressure piping, and multi-cell culvert works.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Institutional Standing</div>
+          <p class="footer-detail"><strong>Operational Heritage:</strong> 6+ Years of Civil Infrastructure Delivery</p>
+          <p class="footer-detail"><strong>Core Disciplines:</strong> Roads, Bridges, Drainage, HDPE Piping &amp; Culverts</p>
+          <p class="footer-detail"><strong>Compliance &amp; Standards:</strong> ISO 45001:2018 &amp; ISO 14001:2015 Aligned IMS</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AAWIN Construction Inc. All Rights Reserved.</span>
+        <span>Civil &amp; Heavy Infrastructure Engineering</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smooth Scroll Reveal Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
